@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">Admin Login</h4>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" placeholder="admin@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" class="form-control" placeholder="********" required>
+          </div>
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+        <div class="form-text mt-2">Default admin: <code>admin@example.com / admin123</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

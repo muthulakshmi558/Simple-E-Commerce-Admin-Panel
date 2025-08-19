@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Products</h3>
+
+{% if items %}
+  <div class="row">
+    {% for p in items %}
+    <div class="col-md-4">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">₹{{ '%.2f'|format(p.price) }}</h6>
+          <p class="card-text">{{ p.description or 'No description.' }}</p>
+
+          {% if current_user.is_authenticated and current_user.is_admin %}
+            <div class="d-flex gap-2">
+              <a href="{{ url_for('product_edit', pid=p.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+              <form method="POST" action="{{ url_for('product_delete', pid=p.id) }}"
+                    onsubmit="return confirm('Delete this product?');">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No products yet.</p>
+{% endif %}
+{% endblock %}
